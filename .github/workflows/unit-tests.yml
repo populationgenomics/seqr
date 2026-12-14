@@ -16,6 +16,9 @@ on:
       - 'hail_search/**'
       - '.github/workflows/hail-search-unit-tests.yaml'
 
+permissions:
+  contents: read
+
 jobs:
   python:
     # Pinned because setup-python has no Python 3.9 builds for ubuntu-latest (26.04). Prod runs 3.9 (python:3.9-slim-bookworm)
