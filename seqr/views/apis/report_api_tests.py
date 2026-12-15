@@ -1236,7 +1236,15 @@ class ReportAPITest(AirtableTest):
             self.assertListEqual(
                 sorted([r['familyGuid'] for r in response.json()['rows']]), expected_families + self.ADDITIONAL_FAMILIES)
 
+    @responses.activate
     def test_variant_metadata(self):
+        # Mock the Monarch lookup so the test doesn't depend on the live API, which drops condition fields when slow
+        responses.add(responses.GET, 'https://monarchinitiative.org/v3/api/entity/MONDO:0044970', status=200, json={
+            'id': 'MONDO:0044970',
+            'category': 'biolink:Disease',
+            'name': 'mitochondrial disease',
+            'inheritance': None,
+        })
         url = reverse(variant_metadata, args=[PROJECT_GUID])
         self.check_analyst_login(url)
 
